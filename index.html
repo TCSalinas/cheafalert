@@ -3,112 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aviso Retiro Cheaf - Jumbo</title>
+    <title>Aviso de Retiro - Rescate de Comida</title>
     <style>
+        /* --- REGLA GLOBAL DE MÁRGENES --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* --- COLORES CORPORATIVOS (Sin marca explícita) --- */
+        :root {
+            --primary-brand: #FF5A5F; /* Color coral característico */
+            --text-dark: #333333;
+            --bg-light: #f9f9f9;
+            --border-color: #e0e0e0;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f4f4;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             margin: 0;
-            padding: 20px;
-            text-align: center;
+            padding: 15px;
+            color: var(--text-dark);
         }
+
         .container {
             background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            max-width: 400px;
+            padding: 25px 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            max-width: 420px;
             width: 100%;
         }
-        h1 { color: #e4002b; /* Rojo Jumbo aprox */ margin-bottom: 10px; }
-        p { color: #666; margin-bottom: 25px; }
+
+        h1 {
+            color: var(--text-dark);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        p.instruccion {
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
         
-        /* Estilos para los botones de selección */
-        .opcion-btn {
-            display: block;
+        /* --- ESTILOS DE LOS BOTONES --- */
+        .opcion-label {
+            display: flex;
+            align-items: center;
             width: 100%;
-            padding: 15px;
-            margin: 10px 0;
+            padding: 12px 15px; /* Un poco más compactos para que quepan todos */
+            margin: 8px 0;
             background-color: #fff;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            font-size: 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
         }
         
-        /* Cuando se selecciona una opción (radio button oculto) */
         input[type="radio"] { display: none; }
-        input[type="radio"]:checked + label {
-            background-color: #e4002b;
+
+        /* ESTADO SELECCIONADO */
+        input[type="radio"]:checked + .opcion-label {
+            background-color: var(--primary-brand);
             color: white;
-            border-color: #e4002b;
-            font-weight: bold;
+            border-color: var(--primary-brand);
+            box-shadow: 0 4px 10px rgba(255, 90, 95, 0.3);
             transform: scale(1.02);
         }
 
+        /* --- BOTÓN DE ENVIAR --- */
         .enviar-btn {
-            background-color: #28a745;
+            background-color: var(--primary-brand);
             color: white;
             border: none;
-            padding: 15px 30px;
-            font-size: 20px;
+            padding: 16px;
+            font-size: 19px;
             border-radius: 50px;
             cursor: pointer;
             margin-top: 20px;
             width: 100%;
-            font-weight: bold;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(255, 90, 95, 0.4);
+            transition: background-color 0.2s;
         }
-        .enviar-btn:hover { background-color: #218838; }
 
-        /* Campos ocultos de configuración FormSubmit */
-        input[type="text"] {
+        .enviar-btn:hover { background-color: #e64a4f; }
+        .enviar-btn:active { transform: scale(0.98); }
+
+        .input-texto {
             width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-sizing: border-box; 
+            padding: 12px;
+            margin-top: 15px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
         }
+        .input-texto:focus { border-color: var(--primary-brand); }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Retiro Cheaf 🛍️</h1>
-        <p>Por favor, selecciona qué tipo de bolsa vienes a buscar y avísame:</p>
+        <h1>¡Hola! 👋</h1>
+        <p class="instruccion">Selecciona la sección de tu bolsa sorpresa para avisar que llegaste:</p>
 
         <form action="https://formsubmit.co/tcscheaf@gmail.com" method="POST">
             
-            <input type="hidden" name="_subject" value="🔔 NUEVO CLIENTE CHEAF ESPERANDO">
+            <input type="hidden" name="_subject" value="🔔 CLIENTE ESPERANDO (Rescate Comida)">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" value="https://tu-usuario.github.io/tu-repo/gracias.html">
+            <div>
+                <input type="radio" name="seccion" id="verduras" value="Verduras" required>
+                <label for="verduras" class="opcion-label">🥦 Verduras</label>
+            </div>
 
-            <input type="radio" name="tipo_pedido" id="lacteos" value="Lácteos" required>
-            <label for="lacteos" class="opcion-btn">🥛 Lácteos</label>
+            <div>
+                <input type="radio" name="seccion" id="queseria" value="Quesería">
+                <label for="queseria" class="opcion-label">🧀 Quesería</label>
+            </div>
 
-            <input type="radio" name="tipo_pedido" id="vegetales" value="Vegetales">
-            <label for="vegetales" class="opcion-btn">🥦 Vegetales</label>
+            <div>
+                <input type="radio" name="seccion" id="lacteos" value="Lácteos">
+                <label for="lacteos" class="opcion-label">🥛 Lácteos</label>
+            </div>
+            
+            <div>
+                <input type="radio" name="seccion" id="bolleria" value="Bollería/Pastelería">
+                <label for="bolleria" class="opcion-label">🥐 Bollería / Pastelería</label>
+            </div>
 
-            <input type="radio" name="tipo_pedido" id="fiambreria" value="Fiambrería">
-            <label for="fiambreria" class="opcion-btn">🥓 Fiambrería</label>
+            <div>
+                <input type="radio" name="seccion" id="pasteleria" value="Pastelería">
+                <label for="pasteleria" class="opcion-label">🍰 Pastelería</label>
+            </div>
 
-            <input type="radio" name="tipo_pedido" id="queseria" value="Quesería">
-            <label for="queseria" class="opcion-btn">🧀 Quesería</label>
+            <div>
+                <input type="radio" name="seccion" id="pasteleria_premium" value="Pastelería Premium">
+                <label for="pasteleria_premium" class="opcion-label">🎂 Pastelería Premium</label>
+            </div>
 
-            <input type="radio" name="tipo_pedido" id="pasteleria" value="Bollería y Pastelería">
-            <label for="pasteleria" class="opcion-btn">🥐 Bollería y Pastelería</label>
+            <div>
+                <input type="radio" name="seccion" id="platos" value="Platos Preparados">
+                <label for="platos" class="opcion-label">🍱 Platos Preparados</label>
+            </div>
 
-            <br><br>
-            <input type="text" name="nombre_cliente" placeholder="Tu nombre (Opcional)">
+            <div>
+                <input type="radio" name="seccion" id="fiambreria" value="Fiambrerías">
+                <label for="fiambreria" class="opcion-label">🥓 Fiambrerías</label>
+            </div>
 
-            <button type="submit" class="enviar-btn">🔔 Tocar Timbre</button>
+            <div>
+                <input type="radio" name="seccion" id="seleccion_quesos" value="Selección Quesos">
+                <label for="seleccion_quesos" class="opcion-label">🧀✨ Selección Quesos</label>
+            </div>
+
+            <input type="text" name="nombre_cliente" placeholder="Tu nombre (Opcional)" class="input-texto">
+
+            <button type="submit" class="enviar-btn">🔔 Avisar llegada</button>
         </form>
     </div>
 
