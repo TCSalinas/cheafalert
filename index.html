@@ -10,9 +10,9 @@
             box-sizing: border-box;
         }
 
-        /* --- COLORES CORPORATIVOS (Sin marca explícita) --- */
+        /* --- COLORES --- */
         :root {
-            --primary-brand: #FF5A5F; /* Color coral característico */
+            --primary-brand: #FF5A5F; 
             --text-dark: #333333;
             --bg-light: #f9f9f9;
             --border-color: #e0e0e0;
@@ -55,12 +55,13 @@
             font-size: 15px;
         }
         
-        /* --- ESTILOS DE LOS BOTONES --- */
+        /* --- ESTILOS DE LOS BOTONES (CHECKBOX) --- */
         .opcion-label {
             display: flex;
             align-items: center;
+            justify-content: space-between; /* Para poner un check visual si quieres */
             width: 100%;
-            padding: 12px 15px; /* Un poco más compactos para que quepan todos */
+            padding: 12px 15px;
             margin: 8px 0;
             background-color: #fff;
             border: 2px solid var(--border-color);
@@ -69,17 +70,26 @@
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s ease;
+            position: relative; /* Necesario para efectos */
         }
         
-        input[type="radio"] { display: none; }
+        /* Ocultamos el checkbox feo por defecto */
+        input[type="checkbox"] { display: none; }
 
         /* ESTADO SELECCIONADO */
-        input[type="radio"]:checked + .opcion-label {
+        input[type="checkbox"]:checked + .opcion-label {
             background-color: var(--primary-brand);
             color: white;
             border-color: var(--primary-brand);
             box-shadow: 0 4px 10px rgba(255, 90, 95, 0.3);
             transform: scale(1.02);
+        }
+
+        /* Agregamos una marca visual (check) cuando está seleccionado */
+        input[type="checkbox"]:checked + .opcion-label::after {
+            content: "✓";
+            font-weight: bold;
+            font-size: 18px;
         }
 
         /* --- BOTÓN DE ENVIAR --- */
@@ -117,56 +127,58 @@
 
     <div class="container">
         <h1>¡Hola! 👋</h1>
-        <p class="instruccion">Selecciona la sección de tu bolsa sorpresa para avisar que llegaste:</p>
+        <p class="instruccion">Selecciona <strong>todas</strong> las bolsas que vienes a buscar:</p>
 
-        <form action="https://formsubmit.co/tcscheaf@gmail.com" method="POST">
+        <form action="https://formsubmit.co/tcscheaf@gmail.com" method="POST" id="avisoForm">
             
             <input type="hidden" name="_subject" value="🔔 CLIENTE ESPERANDO (Rescate Comida)">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
+            
             <input type="hidden" name="_next" value="https://tcsalinas.github.io/cheafalert/gracias.html">
+            
             <div>
-                <input type="radio" name="seccion" id="verduras" value="Verduras" required>
+                <input type="checkbox" name="seccion[]" id="verduras" value="Verduras">
                 <label for="verduras" class="opcion-label">🥦 Verduras</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="queseria" value="Quesería">
+                <input type="checkbox" name="seccion[]" id="queseria" value="Quesería">
                 <label for="queseria" class="opcion-label">🧀 Quesería</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="lacteos" value="Lácteos">
+                <input type="checkbox" name="seccion[]" id="lacteos" value="Lácteos">
                 <label for="lacteos" class="opcion-label">🥛 Lácteos</label>
             </div>
             
             <div>
-                <input type="radio" name="seccion" id="bolleria" value="Bollería/Pastelería">
+                <input type="checkbox" name="seccion[]" id="bolleria" value="Bollería/Pastelería">
                 <label for="bolleria" class="opcion-label">🥐 Bollería / Pastelería</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="pasteleria" value="Pastelería">
+                <input type="checkbox" name="seccion[]" id="pasteleria" value="Pastelería">
                 <label for="pasteleria" class="opcion-label">🍰 Pastelería</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="pasteleria_premium" value="Pastelería Premium">
+                <input type="checkbox" name="seccion[]" id="pasteleria_premium" value="Pastelería Premium">
                 <label for="pasteleria_premium" class="opcion-label">🎂 Pastelería Premium</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="platos" value="Platos Preparados">
+                <input type="checkbox" name="seccion[]" id="platos" value="Platos Preparados">
                 <label for="platos" class="opcion-label">🍱 Platos Preparados</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="fiambreria" value="Fiambrerías">
+                <input type="checkbox" name="seccion[]" id="fiambreria" value="Fiambrerías">
                 <label for="fiambreria" class="opcion-label">🥓 Fiambrerías</label>
             </div>
 
             <div>
-                <input type="radio" name="seccion" id="seleccion_quesos" value="Selección Quesos">
+                <input type="checkbox" name="seccion[]" id="seleccion_quesos" value="Selección Quesos">
                 <label for="seleccion_quesos" class="opcion-label">🧀✨ Selección Quesos</label>
             </div>
 
@@ -175,6 +187,18 @@
             <button type="submit" class="enviar-btn">🔔 Avisar llegada</button>
         </form>
     </div>
+
+    <script>
+        document.getElementById('avisoForm').addEventListener('submit', function(e) {
+            // Buscamos cuántos checkboxes están marcados
+            const marcados = document.querySelectorAll('input[name="seccion[]"]:checked');
+            
+            if (marcados.length === 0) {
+                e.preventDefault(); // Evita que se envíe
+                alert("⚠️ Por favor, selecciona al menos una sección antes de avisar.");
+            }
+        });
+    </script>
 
 </body>
 </html>
